@@ -9,12 +9,13 @@ extension View {
         _ surface: Surface,
         level: Level = .level1
     ) -> some View {
+        // Paint a concrete `Color` rather than the `.levelBased` `ShapeStyle`:
+        // that style resolves through `ShapeStyle.resolve(in:)` (iOS 17+ only),
+        // so on iOS 16 it paints nothing. The surface and level are both known
+        // here — and `.level(level)` below makes the environment level match —
+        // so the resolved color is identical to what `.levelBased` produced.
         self
-            .background(
-                .levelBased { @Sendable level, _ in
-                    surface.color(for: level)
-                }
-            )
+            .background(surface.color(for: level))
             .environment(\.surface, surface)
             .level(level)
     }
