@@ -38,6 +38,9 @@ public struct ToolbarConfirmButton: ToolbarContent {
             }
             .buttonStyle(.glassProminent)
             .tint(.gds(.l3Neutral03))
+            .accessibilityLabel(
+                String(localized: "GreeniOS.Accessibility.Confirm", bundle: .module)
+            )
         }
     }
 }
