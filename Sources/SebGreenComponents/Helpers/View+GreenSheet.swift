@@ -120,7 +120,7 @@ extension View {
         )
         .padding(.horizontal)
         .sheetTitle("Amazing title", typography: .headingS)
-        .navigationCloseButton {
+        .toolbarCloseButton {
             present = false
         }
         .presentationDetents([.medium, .large])

@@ -55,6 +55,23 @@
         }
       }
     },
+    "GreeniOS.Accessibility.Confirm" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirm"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bekräfta"
+          }
+        }
+      }
+    },
     "GreeniOS.Accessibility.CustomContent.InputFieldError" : {
       "extractionState" : "manual",
       "localizations" : {

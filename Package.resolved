@@ -5,8 +5,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/seb-oss/green-tokens-ios",
       "state" : {
-        "revision" : "2a275cd81a71a4ec6c18e53280aab611b12e1266",
-        "version" : "0.0.13"
+        "revision" : "115c5dc8a51b882363dedbed62397d36aa97f83e",
+        "version" : "0.0.14"
       }
     },
     {
