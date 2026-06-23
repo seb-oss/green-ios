@@ -8,6 +8,8 @@ extension InputField {
         @Environment(\.validationError) private var validationError
         /// Only for snapshot tests
         @Environment(\.overrideFocusVisibility) private var overrideFocusVisibility
+        @Environment(\.surface) private var surface
+        @Environment(\.level) private var level
 
         @FocusState private var isFocused: Bool
         @Binding var value: F.FormatInput?
@@ -18,6 +20,10 @@ extension InputField {
         private let textField: TextField
 
         private let cornerRadius: CGFloat = 16
+
+        // Resolved in the view layer rather than via the `.surfaceAware`
+        // ShapeStyle (iOS 17+ only) so the field background paints on iOS 16.
+        private var surfaceAwareFill: Color { surface.color(for: level.above) }
 
         init(
             _ label: any StringProtocol,
@@ -56,7 +62,7 @@ extension InputField {
                 .padding(.gds(.spaceM))
                 .background {
                     RoundedRectangle(cornerRadius: cornerRadius)
-                        .fill(.surfaceAware)
+                        .fill(surfaceAwareFill)
                         .animation(.snappy, value: value)
                 }
                 .overlay {

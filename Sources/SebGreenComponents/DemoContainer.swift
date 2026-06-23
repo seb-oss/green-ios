@@ -68,7 +68,7 @@ struct DemoContainer<Configuration: View, Content: View>: View {
             VStack(spacing: .gds(.spaceXl)) {
                 if isConfigurable && shouldShowConfigurationView {
                     configuration
-                        .background(.surfaceAware, in: .rect(cornerRadius: 16))
+                        .surfaceAwareBackground(in: RoundedRectangle(cornerRadius: 16))
                 }
 
                 content

@@ -8,6 +8,8 @@ extension InputField {
         @Environment(\.inputFieldStyle) private var inputFieldStyle
         @Environment(\.expandTextAreaRange) private var expandTextAreaRange
         @Environment(\.validationError) private var validationError
+        @Environment(\.surface) private var surface
+        @Environment(\.level) private var level
 
         @Binding var value: F.FormatInput?
         @FocusState private var isFocused: Bool
@@ -17,6 +19,10 @@ extension InputField {
         private let label: any StringProtocol
         private let textField: TextField
         private let cornerRadius: CGFloat = 16
+
+        // Resolved in the view layer rather than via the `.surfaceAware`
+        // ShapeStyle (iOS 17+ only) so the field background paints on iOS 16.
+        private var surfaceAwareFill: Color { surface.color(for: level.above) }
 
         private var minimumFrameHeight: CGFloat {
             verticalSizeClass == .compact ? 64 : 72
@@ -74,7 +80,7 @@ extension InputField {
             )
             .background {
                 RoundedRectangle(cornerRadius: cornerRadius)
-                    .fill(.surfaceAware)
+                    .fill(surfaceAwareFill)
                     .animation(.snappy, value: value)
             }
             .overlay {

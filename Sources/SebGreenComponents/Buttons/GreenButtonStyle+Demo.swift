@@ -7,6 +7,7 @@ public struct SEBGreenButtonStyleDemo: View {
     @State private var isDisabled = false
     @State private var buttonDimensions = GreenButtonStyle.Dimensions.large
     @State private var buttonLayoutBehavior = GreenButtonStyle.LayoutBehavior.fill
+    @State private var surface: Surface = .neutral02
     
     @State private var isOptionalExpanded = false
     @State private var shouldShowWorkInProgress = false
@@ -56,22 +57,6 @@ public struct SEBGreenButtonStyleDemo: View {
                 }
                 .buttonStyle(.gds(.secondary.iconPosition(iconPosition).dimensions(buttonDimensions).layoutBehavior(buttonLayoutBehavior)))
 
-                Divider()
-                
-                VStack {
-                    Button { } label: {
-                        if shouldShowIcon {
-                            Label("Secondary on White", systemImage: "info.circle")
-                        } else {
-                            Text("Secondary on White")
-                        }
-                    }
-                    .buttonStyle(.gds(.secondary.iconPosition(iconPosition).dimensions(buttonDimensions).layoutBehavior(buttonLayoutBehavior)))
-                    .padding()
-                }
-                .surface(.neutral01)
-                .clipShape(RoundedRectangle(cornerRadius: 16))
-                
                 Divider()
                 
                 // Tertiary with Label
@@ -192,8 +177,9 @@ public struct SEBGreenButtonStyleDemo: View {
                 }
             }
         }
+        .surface(surface)
     }
-    
+
     private var configurationView: some View {
         VStack(spacing: .gds(.spaceL)) {
             DemoSection("Configuration") {
@@ -256,6 +242,16 @@ public struct SEBGreenButtonStyleDemo: View {
                 }
                 .font(.body)
                 .foregroundStyle(Color.primary)
+            }
+
+            Divider()
+
+            DemoSection("Parent background") {
+                Picker("Surface", selection: $surface.animation()) {
+                    Text("Neutral 01").tag(Surface.neutral01)
+                    Text("Neutral 02").tag(Surface.neutral02)
+                }
+                .pickerStyle(.segmented)
             }
         }
         .padding(.gds(.spaceM))

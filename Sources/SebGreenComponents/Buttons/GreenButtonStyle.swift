@@ -41,6 +41,10 @@ public struct GreenButtonStyle: ButtonStyle {
             isPressed: configuration.isPressed,
             isDisabled: !isEnabled
         )
+        let isSurfaceAware = greenConfiguration.background.isSurfaceAware(
+            isPressed: false,
+            isDisabled: !isEnabled
+        )
         let effectiveStroke = greenConfiguration.stroke?.stroke(
             isPressed: configuration.isPressed,
             isDisabled: !isEnabled
@@ -66,12 +70,13 @@ public struct GreenButtonStyle: ButtonStyle {
             .background {
                 // Pressed background overlays on top when pressed and enabled
                 if configuration.isPressed && isEnabled {
-                    RoundedRectangle(cornerRadius: dimensions.cornerRadius)
+                    RoundedRectangle(cornerRadius: cornerRadius)
                         .fill(pressedBackground)
                 }
             }
-            .background(
+            .resolvedBackground(
                 normalBackground,
+                surfaceAware: isSurfaceAware,
                 in: .rect(cornerRadius: cornerRadius)
             )
             .overlay {

@@ -33,7 +33,11 @@ public struct Callout: View {
                     action != nil ? .spaceXs : .spaceM
                 )
             )
-        .background(appearance.backgroundColor, in: .rect(cornerRadius: .gds(.radiusM)))
+        .resolvedBackground(
+            appearance.background.color,
+            surfaceAware: appearance.background.isSurfaceAware,
+            in: .rect(cornerRadius: .gds(.radiusM))
+        )
         .overlay {
             RoundedRectangle(cornerRadius: .gds(.radiusM))
                 .strokeBorder(appearance.borderColor)

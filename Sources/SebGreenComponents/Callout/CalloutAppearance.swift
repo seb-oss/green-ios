@@ -1,7 +1,21 @@
 import SwiftUI
 
 struct CalloutAppearance {
-    let backgroundColor: AnyShapeStyle
+    struct Background {
+        let color: AnyShapeStyle
+        let isSurfaceAware: Bool
+        
+        private init(color: AnyShapeStyle, isSurfaceAware: Bool) {
+            self.color = color
+            self.isSurfaceAware = isSurfaceAware
+        }
+        
+        static func background(_ color: AnyShapeStyle, isSurfaceAware: Bool = false) -> Self {
+            Self(color: color, isSurfaceAware: false)
+        }
+    }
+    
+    let background: Background
     var borderColor: Color = .clear
     var iconColor: Color = .white
     var textColor: Color = .white

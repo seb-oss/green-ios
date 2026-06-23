@@ -3,7 +3,7 @@ import SwiftUI
 extension CalloutAppearance {
     static var informationSubtle: CalloutAppearance {
         CalloutAppearance(
-            backgroundColor: AnyShapeStyle(.surfaceAware),
+            background: .background(AnyShapeStyle(.surfaceAware), isSurfaceAware: true),
             borderColor: .gds(.borderNeutral02),
             iconColor: .gds(.contentNeutral01),
             textColor: .gds(.contentNeutral01),
@@ -20,14 +20,14 @@ extension CalloutAppearance {
 
     static var information: CalloutAppearance {
         CalloutAppearance(
-            backgroundColor: AnyShapeStyle(.gds(.l2Neutral04, bundle: .module)),
+            background: .background(AnyShapeStyle(.gds(.l2Neutral04, bundle: .module))),
             severityIcon: nil,
         )
     }
 
     static var notice: CalloutAppearance {
         CalloutAppearance(
-            backgroundColor: AnyShapeStyle(.gds(.tempNotice, bundle: .module)),
+            background: .background(AnyShapeStyle(.gds(.tempNotice, bundle: .module))),
             severityIcon: .init(
                 iconSystemName: "info.circle",
                 accessibilitySeverityLabel: String(localized: "GreeniOS.Callout.Accessibility.Severity.Notice", bundle: .module)
@@ -37,7 +37,7 @@ extension CalloutAppearance {
 
     static var warning: CalloutAppearance {
         CalloutAppearance(
-            backgroundColor: AnyShapeStyle(.gds(.tempWarning, bundle: .module)),
+            background: .background(AnyShapeStyle(.gds(.tempWarning, bundle: .module))),
             severityIcon: .init(
                 iconSystemName: "exclamationmark.triangle",
                 accessibilitySeverityLabel: String(localized: "GreeniOS.Callout.Accessibility.Severity.Warning", bundle: .module)
@@ -47,7 +47,7 @@ extension CalloutAppearance {
 
     static var critical: CalloutAppearance {
         CalloutAppearance(
-            backgroundColor: AnyShapeStyle(.gds(.tempCritical, bundle: .module)),
+            background: .background(AnyShapeStyle(.gds(.tempCritical, bundle: .module))),
             severityIcon: .init(
                 iconSystemName: "bell",
                 accessibilitySeverityLabel: String(localized: "GreeniOS.Callout.Accessibility.Severity.Critical", bundle: .module)
